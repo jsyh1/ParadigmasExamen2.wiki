@@ -6,6 +6,6 @@ El diagrama actualizado incorpora el dominio y los componentes que participan en
 - **Adapter (estructural):** `CsvExamenArchivoAdapter` adapta el archivo CSV al puerto `ArchivoExamenPort`.
 - **Observer (comportamiento):** `PublicadorExamenes` notifica cambios a `ExamenObserver` sin acoplar los casos de uso a JavaFX.
 
-![Diagrama actualizado de dominio y aplicación](https://raw.githubusercontent.com/jsyh1/ParadigmasExamen2.wiki/master/attachments/dominio3.svg)
+![Diagrama actualizado de dominio y aplicación](https://raw.githubusercontent.com/wiki/jsyh1/ParadigmasExamen2/attachments/dominio3.svg)
 
 El diseño conserva `ExamenSangre` como entidad inmutable y mantiene las dependencias de persistencia detrás de puertos.
