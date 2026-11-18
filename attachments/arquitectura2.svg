@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="850" viewBox="0 0 1420 850">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      .title{font:700 28px Arial;fill:#17324d}.sub{font:15px Arial;fill:#526579}
+      .head{font:700 17px Arial;fill:#17324d}.body{font:14px Arial;fill:#263746}
+      .soft{fill:#eef5fb;stroke:#39739d;stroke-width:2}.box{fill:#fff;stroke:#39739d;stroke-width:2}
+      .domain{fill:#f4f0ff;stroke:#7652a3;stroke-width:2}.port{fill:#fff7e6;stroke:#d69e2e;stroke-width:2}
+      .note{fill:#f3f6f9;stroke:#9aa9b8;stroke-width:1.5}.arrow{stroke:#46627f;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1420" height="850" fill="#f7f9fc"/>
+  <text x="45" y="55" class="title">Arquitectura 2 — Hexagonal (Ports and Adapters)</text>
+  <text x="45" y="82" class="sub">El núcleo define casos de uso y puertos; los detalles externos implementan esos contratos.</text>
+
+  <rect x="35" y="145" width="245" height="220" rx="14" class="soft"/>
+  <text x="157" y="178" text-anchor="middle" class="head">Adaptador de entrada</text>
+  <rect x="58" y="202" width="200" height="58" rx="8" class="box"/>
+  <text x="158" y="227" text-anchor="middle" class="head">App</text>
+  <text x="158" y="247" text-anchor="middle" class="body">ensambla dependencias</text>
+  <rect x="58" y="278" width="200" height="65" rx="8" class="box"/>
+  <text x="158" y="304" text-anchor="middle" class="head">PrimaryController</text>
+  <text x="158" y="326" text-anchor="middle" class="body">JavaFX / eventos de vista</text>
+
+  <rect x="330" y="125" width="470" height="295" rx="18" fill="#fff" stroke="#39739d" stroke-width="3"/>
+  <text x="565" y="160" text-anchor="middle" class="head">Aplicación</text>
+  <rect x="370" y="188" width="390" height="78" rx="8" class="port"/>
+  <text x="565" y="216" text-anchor="middle" class="head">ExamenUseCase</text>
+  <text x="565" y="241" text-anchor="middle" class="body">registrar · listar · serializar · deserializar</text>
+  <rect x="370" y="294" width="390" height="95" rx="8" class="soft"/>
+  <text x="565" y="323" text-anchor="middle" class="head">ExamenService</text>
+  <text x="565" y="348" text-anchor="middle" class="body">coordina casos de uso, catálogo y archivo</text>
+  <text x="565" y="372" text-anchor="middle" class="body">publica cambios mediante PublicadorExamenes</text>
+
+  <rect x="850" y="145" width="245" height="220" rx="14" class="domain"/>
+  <text x="972" y="178" text-anchor="middle" class="head">Dominio</text>
+  <rect x="873" y="202" width="200" height="58" rx="8" class="box"/>
+  <text x="973" y="228" text-anchor="middle" class="head">ExamenSangre</text>
+  <text x="973" y="248" text-anchor="middle" class="body">entidad y reglas</text>
+  <rect x="873" y="278" width="200" height="65" rx="8" class="box"/>
+  <text x="973" y="304" text-anchor="middle" class="head">ExamenFactory</text>
+  <text x="973" y="326" text-anchor="middle" class="body">validación y creación</text>
+
+  <rect x="1140" y="125" width="245" height="295" rx="14" class="port"/>
+  <text x="1262" y="160" text-anchor="middle" class="head">Puertos de salida</text>
+  <rect x="1160" y="188" width="205" height="70" rx="8" class="box"/>
+  <text x="1262" y="216" text-anchor="middle" class="head">ExamenCatalogoPort</text>
+  <text x="1262" y="239" text-anchor="middle" class="body">consulta y actualización</text>
+  <rect x="1160" y="282" width="205" height="70" rx="8" class="box"/>
+  <text x="1262" y="310" text-anchor="middle" class="head">ArchivoExamenPort</text>
+  <text x="1262" y="333" text-anchor="middle" class="body">guardar y cargar</text>
+
+  <rect x="390" y="520" width="390" height="150" rx="14" class="soft"/>
+  <text x="585" y="554" text-anchor="middle" class="head">Adaptadores de salida</text>
+  <rect x="415" y="575" width="165" height="70" rx="8" class="box"/>
+  <text x="497" y="603" text-anchor="middle" class="head">Catálogo</text>
+  <text x="497" y="625" text-anchor="middle" class="body">en memoria</text>
+  <rect x="600" y="575" width="155" height="70" rx="8" class="box"/>
+  <text x="677" y="603" text-anchor="middle" class="head">CSV</text>
+  <text x="677" y="625" text-anchor="middle" class="body">archivo local</text>
+
+  <rect x="850" y="520" width="360" height="150" rx="14" class="note"/>
+  <text x="1030" y="554" text-anchor="middle" class="head">Dependencias hacia el núcleo</text>
+  <text x="875" y="589" class="body">• La UI conoce el puerto de entrada.</text>
+  <text x="875" y="615" class="body">• El servicio conoce interfaces, no detalles.</text>
+  <text x="875" y="641" class="body">• Los adaptadores implementan los puertos.</text>
+
+  <path d="M280 310 L360 310" class="arrow"/>
+  <text x="286" y="294" class="sub">invoca</text>
+  <path d="M565 270 L565 285" class="arrow"/>
+  <path d="M800 335 L840 310" class="arrow"/>
+  <text x="793" y="291" class="sub">usa</text>
+  <path d="M800 360 L1130 222" class="arrow"/>
+  <path d="M800 375 L1130 317" class="arrow"/>
+  <path d="M497 575 L497 460 L1110 460 L1110 222 L1150 222" class="arrow"/>
+  <path d="M677 575 L677 480 L1125 480 L1125 317 L1150 317" class="arrow"/>
+  <text x="920" y="500" class="sub">implementan los puertos</text>
+
+  <rect x="35" y="735" width="1350" height="62" rx="10" class="note"/>
+  <text x="60" y="761" class="body">El diseño permite cambiar la interfaz o la persistencia sin mover las reglas de negocio al framework o al archivo.</text>
+  <text x="60" y="783" class="body">`PublicadorExamenes` notifica al observador de la interfaz; el servicio sigue aislado de JavaFX.</text>
+</svg>

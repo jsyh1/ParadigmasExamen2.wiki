@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      .title{font:700 28px Arial;fill:#17324d}.head{font:700 19px Arial;fill:#17324d}
+      .body{font:15px Arial;fill:#263746}.small{font:14px Arial;fill:#526579}
+      .box{fill:#fff;stroke:#39739d;stroke-width:2}.soft{fill:#eef5fb;stroke:#39739d;stroke-width:2}
+      .note{fill:#fff7e6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#46627f;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="650" fill="#f7f9fc"/>
+  <text x="50" y="58" class="title">Dominio 2 — Exámenes de Sangre</text>
+
+  <rect x="370" y="150" width="390" height="300" rx="8" class="box"/>
+  <path d="M370 202 H760" stroke="#39739d" stroke-width="2"/>
+  <text x="565" y="184" text-anchor="middle" class="head">ExamenSangre</text>
+  <text x="395" y="238" class="body">- codigo: String</text>
+  <text x="395" y="270" class="body">- nombrePaciente: String</text>
+  <text x="395" y="302" class="body">- costo: BigDecimal</text>
+  <text x="395" y="334" class="body">- tipoSangre: TipoSangre</text>
+  <text x="395" y="366" class="body">- factorRh: FactorRh</text>
+  <path d="M370 388 H760" stroke="#39739d" stroke-width="2"/>
+  <text x="395" y="420" class="small">Entidad inmutable; igualdad por sus valores</text>
+
+  <rect x="55" y="230" width="245" height="155" rx="8" class="soft"/>
+  <text x="177" y="265" text-anchor="middle" class="head">TipoSangre</text>
+  <text x="177" y="303" text-anchor="middle" class="body">«enumeration»</text>
+  <text x="177" y="337" text-anchor="middle" class="body">A · B · AB · O</text>
+
+  <rect x="820" y="230" width="245" height="155" rx="8" class="soft"/>
+  <text x="942" y="265" text-anchor="middle" class="head">FactorRh</text>
+  <text x="942" y="303" text-anchor="middle" class="body">«enumeration»</text>
+  <text x="942" y="337" text-anchor="middle" class="body">POSITIVO · NEGATIVO</text>
+
+  <rect x="390" y="495" width="350" height="90" rx="8" class="note"/>
+  <text x="565" y="531" text-anchor="middle" class="head">ErrorDominio</text>
+  <text x="565" y="558" text-anchor="middle" class="body">Error de entrada que viola una regla del negocio</text>
+
+  <path d="M300 305 L360 305" class="arrow"/>
+  <text x="306" y="288" class="small">tipo</text>
+  <path d="M770 305 L810 305" class="arrow"/>
+  <text x="771" y="288" class="small">factor</text>
+  <path d="M565 450 L565 485" class="arrow"/>
+  <text x="580" y="476" class="small">validación</text>
+
+  <text x="55" y="625" class="small">Reglas: código normalizado, nombre de una línea, costo positivo y tipos sanguíneos admitidos.</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="650" viewBox="0 0 1240 650">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#46627f"/>
+    </marker>
+    <style>
+      .title{font:700 28px Arial;fill:#17324d}.subtitle{font:16px Arial;fill:#526579}
+      .head{font:700 19px Arial;fill:#17324d}.body{font:15px Arial;fill:#263746}
+      .small{font:14px Arial;fill:#526579}.box{fill:#fff;stroke:#39739d;stroke-width:2}
+      .soft{fill:#eef5fb;stroke:#39739d;stroke-width:2}.note{fill:#fff7e6;stroke:#d69e2e;stroke-width:2}
+      .arrow{stroke:#46627f;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1240" height="650" fill="#f7f9fc"/>
+  <text x="50" y="58" class="title">Arquitectura original — Exámenes de Sangre</text>
+  <text x="50" y="88" class="subtitle">Estructura observada antes de la refactorización</text>
+
+  <rect x="55" y="245" width="170" height="100" rx="12" class="soft"/>
+  <text x="140" y="285" text-anchor="middle" class="head">Usuario</text>
+  <text x="140" y="313" text-anchor="middle" class="body">Interacción gráfica</text>
+
+  <rect x="330" y="130" width="340" height="135" rx="12" class="box"/>
+  <text x="500" y="166" text-anchor="middle" class="head">App</text>
+  <text x="355" y="199" class="body">JavaFX Application</text>
+  <text x="355" y="224" class="body">FXMLLoader crea la vista y Scene</text>
+  <text x="355" y="248" class="small">Punto de entrada y composición visual</text>
+
+  <rect x="330" y="325" width="340" height="190" rx="12" class="soft"/>
+  <text x="500" y="361" text-anchor="middle" class="head">primary.fxml</text>
+  <text x="355" y="395" class="body">Campos de código, paciente y costo</text>
+  <text x="355" y="422" class="body">Selección de tipo y factor RH</text>
+  <text x="355" y="449" class="body">Acciones: guardar, limpiar, listar</text>
+  <text x="355" y="476" class="body">Serializar y deserializar</text>
+
+  <rect x="790" y="285" width="390" height="230" rx="12" class="box"/>
+  <text x="985" y="323" text-anchor="middle" class="head">PrimaryController</text>
+  <text x="820" y="360" class="body">@FXML enlaza los controles de la vista</text>
+  <text x="820" y="390" class="body">handleGuardar / handleLimpiar</text>
+  <text x="820" y="420" class="body">handleListar / Serializar / Deserializar</text>
+  <text x="820" y="464" class="small">Vista y acciones concentradas en el controlador</text>
+
+  <path d="M225 295 L315 400" class="arrow"/>
+  <text x="235" y="350" class="small">usa</text>
+  <path d="M500 265 L500 315" class="arrow"/>
+  <text x="515" y="298" class="small">carga FXML</text>
+  <path d="M670 420 L775 420" class="arrow"/>
+  <text x="682" y="404" class="small">eventos y @FXML</text>
+
+  <rect x="55" y="555" width="1125" height="58" rx="10" class="note"/>
+  <text x="78" y="579" class="body">Acoplamiento: el controlador está ligado a JavaFX y concentra las acciones de la pantalla.</text>
+  <text x="78" y="601" class="body">No se observan casos de uso, puertos ni adaptadores que aíslen dominio y persistencia.</text>
+</svg>
